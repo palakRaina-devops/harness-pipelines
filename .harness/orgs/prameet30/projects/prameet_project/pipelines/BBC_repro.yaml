@@ -1,13 +1,42 @@
 pipeline:
+  name: Deploy Pipeline
+  id: Deploy_Pipeline
+  inputs:
+    service_id:
+      type: string
+    apiseq:
+      type: string
+    replica:
+      type: string
+      default: "2"
   stages:
-    - name: stage_7b41
-      id: stage_7b41
-      steps:
-        - name: run_step
-          run:
-            script: echo "run"
-          id: run_step
+    - name: Deploy Kubernetes
+      id: Deploy_Kubernetes
       service:
+        type: kubernetes
         items:
-          - service_kubernetes_acd1
+          - id: ${{ inputs.service_id }}
+            with:
+              overlay:
+                type: Kubernetes
+                spec:
+                  artifacts:
+                    primary:
+                      primaryArtifactRef: myartifact
+                      type: DockerRegistry
+                      spec:
+                        tag: SEQ${{ inputs.apiseq }}
+                  variables:
+                    - name: replica
+                      type: String
+                      value: ${{ inputs.replica }}
+      environment:
+        items:
+          - id: Test_Environment
+            all-infra: true
+      steps:
+        - name: Kubernetes Rolling Deploy
+          id: k8sRollingDeployStep
+          template:
+            uses: k8sRollingDeployStep
       runtime: cloud
