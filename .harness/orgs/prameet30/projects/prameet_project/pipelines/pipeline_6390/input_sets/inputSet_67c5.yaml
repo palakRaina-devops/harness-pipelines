@@ -1,0 +1,7 @@
+version: 1
+name: inputSet_67c5
+identifier: inputSet_67c5
+inputs:
+  replica: "3"
+  apiseq: "1042"
+  service_id: random_svc
