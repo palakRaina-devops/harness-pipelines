@@ -1,0 +1,16 @@
+inputSet:
+  name: input_set
+  identifier: input_set
+  orgIdentifier: default
+  projectIdentifier: palak_labs
+  pipeline:
+    identifier: test_inpu_set
+    stages:
+      - stage:
+          identifier: fdsa
+          type: Custom
+          spec:
+            environment:
+              environmentRef: K8env
+              infrastructureDefinitions:
+                - identifier: infaaaaa
